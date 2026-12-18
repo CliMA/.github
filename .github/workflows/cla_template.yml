@@ -19,7 +19,6 @@ jobs:
           CLA_EFFECTIVE_DATE: ${{ secrets.CLA_EFFECTIVE_DATE }}
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          retries: 3
           script: |
             if (context.eventName === "merge_group" || context.payload.merge_group) {
               core.info("Merge group event detected; skipping CLA checks.");
