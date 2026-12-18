@@ -19,6 +19,7 @@ jobs:
           CLA_EFFECTIVE_DATE: ${{ secrets.CLA_EFFECTIVE_DATE }}
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
+          retries: 3
           script: |
             if (context.eventName === "merge_group" || context.payload.merge_group) {
               core.info("Merge group event detected; skipping CLA checks.");
@@ -285,7 +286,7 @@ jobs:
             }
 
       - name: Comment on PR if missing CLA
-        if: failure() && steps.cla_check.outputs.missing_cla != '[]' && steps.cla_check.outputs.skip_cla_comment != 'yes'
+        if: failure() && steps.cla_check.outputs.missing_cla != '[]' && steps.cla_check.outputs.skip_cla_comment == 'no'
         uses: actions/github-script@v8
         env:
           MISSING_CLA: ${{ steps.cla_check.outputs.missing_cla }}
